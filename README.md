@@ -1,54 +1,42 @@
-# 🔥 Escape the Fire
+# Escape the Fire
 
-**Escape the Fire** is a Python game built with **Pygame** that combines maze generation, AI pathfinding, and real-time fire simulation.
+A Pygame maze for comparing A*, greedy best-first search and BFS while fire spreads through it. Watch each algorithm run, or try to escape by hand.
 
-Your goal? Escape a burning maze before the fire reaches you — or let one of the search algorithms find a path for you.
+![BFS, greedy search and A* running the same maze, followed by the comparison](demo.gif)
 
----
+## How the algorithms compare
 
-## 🎮 Features
+Averages over the same 100 mazes:
 
-- 🧭 **Three Search Algorithms**
-  - **A\*** (Adaptive): Recalculates its path dynamically as fire spreads.
-  - **BFS** (Breadth-First Search): Explores all possible paths equally.
-  - **Greedy Best-First Search**: Follows the most promising heuristic.
-  
-- 🔥 **Dynamic Fire Spread**
-  - The fire expands gradually across the maze as you move.
-  - The player (manual or AI-controlled) must avoid getting trapped.
+| | A* | Greedy | BFS |
+|---|---|---|---|
+| Escaped the fire | **63%** | 17% | 19% |
+| Cells searched for the first route | 63 | **51** | 316 |
+| Length of the first route | **38.0 steps** | 43.1 steps | **38.0 steps** |
 
-- 🧱 **Random Maze Generation**
-  - Each new game generates a unique maze with a **guaranteed path** from start to goal.
-  - Walls appear in a red-orange brick pattern.
+- **A\*** finds a shortest route while searching far fewer cells than BFS. It is also the only one that plans again when fire blocks its way, which is why it escapes most often.
+- **Greedy** searches the fewest cells, but its routes are often longer.
+- **BFS** always finds a shortest route, but searches most of the maze to do it.
 
-- ⏱️ **Animated Movement**
-  - Algorithms move step-by-step (0.20s delay per step), letting you visually follow their decisions.
+The game shows these results under **100 mazes**, along with search times on your computer.
 
-- 🧮 **Stat Comparison**
-  - After each round, view side-by-side performance data for A*, BFS, Greedy, and manual play:
-    - Total time
-    - Path length
-    - Nodes expanded
-    - Success/failure state
+## A fair comparison
 
-- 🎛️ **Polished Interface**
-  - Main menu with Start and Instructions
-  - Restart or return to menu after each game
-  - Highlighted buttons and clean design
-  - Player sprite and fire visuals included (`Player.png`, `fire.png`, `BackButton.jpeg`)
+After each round, the game compares all three algorithms on the maze you just played.
 
----
+![Comparison of the three algorithms on one maze](comparison.png)
 
-## 🧩 Technologies Used
+Every algorithm gets the same walls, the same first fires and the same random rolls for how the fire spreads.
 
-- **Python 3.10+**
-- **Pygame**
+## Play
 
----
+You need Python 3.8 or newer.
 
-## ⚙️ Installation & Setup
+```bash
+git clone https://github.com/MohanadEladl/Fire-Escape-Game.git
+cd Fire-Escape-Game
+pip install pygame
+python fire.py
+```
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/<your-username>/escape-the-fire.git
-   cd escape-the-fire
+Move with the arrow keys, or click **A\***, **Greedy** or **BFS**. Clicking an algorithm restarts the same maze, and **Restart** makes a new one.
